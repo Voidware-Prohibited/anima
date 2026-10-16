@@ -1,0 +1,47 @@
+[package]
+name = "anima"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Web Framework & Async Runtime
+axum = { version = "0.7", features = ["macros", "multipart"] }
+tokio = { version = "1.0", features = ["full"] }
+tower = { version = "0.4", features = ["util"] }
+tower-http = { version = "0.5", features = ["fs", "trace", "cors"] }
+
+# Database & ORM (Supports dual runtime parsing)
+sea-orm = { version = "1.1", features = [
+    "runtime-tokio-native-tls",
+    "macros",
+    "sqlx-sqlite",
+    "sqlx-postgres"
+] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Cryptography, Auth & Security
+argon2 = "0.6"
+jsonwebtoken = { version = "11", features = ["rust_crypto"] }
+hmac = "0.13.0"
+sha2 = "0.11.1"
+oauth2 = "5.0.0"
+
+# Templating & Frontend
+askama = "0.16.1"
+fluent-templates = "0.15.1"
+unic-langid = "0.9.6"
+
+# System Diagnostics & Utility
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+dotenvy = "0.15"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.0", features = ["v4", "serde"] }
+reqwest = { version = "0.13", features = ["json"] }
+http = "1.5.0"
+hex = "0.4.3"
+fluent-bundle = "0.16.0"
+
+# workspace]
+# embers = [".", "migration"]

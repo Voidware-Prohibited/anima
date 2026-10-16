@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="{{ current_locale }}" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Orchestration Portal</title>
+    <link href="https://jsdelivr.net" rel="stylesheet" type="text/css" />
+    <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-base-300 min-h-screen">
+<div class="navbar bg-base-100 shadow-lg px-6">
+    <div class="flex-1">
+        <a class="btn btn-ghost text-xl text-primary font-bold">🎮 CoreServer Admin</a>
+    </div>
+    <div class="flex-none gap-4">
+        <div class="dropdown dropdown-end">
+            <div tabindex="0" role="button" class="btn btn-ghost btn-sm rounded-btn">🌐 {{ current_locale }}</div>
+            <ul tabindex="0" class="menu dropdown-content bg-base-100 rounded-box z-[1] mt-4 w-52 p-2 shadow">
+                <li><a href="?lang=en">English</a></li>
+                <li><a href="?lang=ja">日本語</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<main class="p-8 max-w-7xl mx-auto space-y-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="card bg-base-100 shadow-xl border-t-4 border-success">
+            <div class="card-body">
+                <h2 class="card-title text-base-content/60 uppercase text-xs font-bold tracking-wider">Fleet Core Health</h2>
+                <p class="text-4xl font-extrabold text-success">Healthy</p>
+            </div>
+        </div>
+        <div class="card bg-base-100 shadow-xl border-t-4 border-primary">
+            <div class="card-body">
+                <h2 class="card-title text-base-content/60 uppercase text-xs font-bold tracking-wider">Global Player Load</h2>
+                <p class="text-4xl font-extrabold text-primary">14,204</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card bg-base-100 shadow-xl">
+        <div class="card-body">
+            <h2 class="card-title mb-4">Broadcast System Core Notification</h2>
+            <form action="/admin/commands/broadcast" method="POST" class="flex gap-4">
+                <input type="text" name="message" placeholder="Issue network notice..." class="input input-bordered flex-1" required />
+                <button type="submit" class="btn btn-warning">Dispatch Signal</button>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>
