@@ -1,9 +1,0 @@
-﻿dashboard-title = ゲーム管理ポータル
-navbar-brand = 🎮 コアサーバー管理
-language-select = 言語
-fleet-health-title = フリートコア状態
-fleet-health-status = 正常
-player-load-title = グローバルプレイヤー負荷
-broadcast-title = システムコア一斉通知
-broadcast-placeholder = ネットワーク通知を発行...
-broadcast-submit = シグナル送信

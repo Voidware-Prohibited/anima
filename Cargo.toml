@@ -5,20 +5,20 @@ edition = "2024"
 
 [dependencies]
 # Web Framework & Async Runtime
-axum = { version = "0.7", features = ["macros", "multipart"] }
-tokio = { version = "1.0", features = ["full"] }
-tower = { version = "0.4", features = ["util"] }
-tower-http = { version = "0.5", features = ["fs", "trace", "cors"] }
+axum = { version = "0.8.9", features = ["macros", "multipart", "tokio"] }
+tokio = { version = "1.53.3", features = ["full"] }
+tower = { version = "0.5.3", features = ["util"] }
+tower-http = { version = "0.7.1", features = ["fs", "trace", "cors"] }
 
 # Database & ORM (Supports dual runtime parsing)
-sea-orm = { version = "1.1", features = [
+sea-orm = { version = "2.0.4", features = [
     "runtime-tokio-native-tls",
     "macros",
     "sqlx-sqlite",
     "sqlx-postgres"
 ] }
-serde = { version = "1.0", features = ["derive"] }
-serde_json = "1.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
 
 # Cryptography, Auth & Security
 argon2 = "0.6"
@@ -27,10 +27,12 @@ hmac = "0.13.0"
 sha2 = "0.11.1"
 oauth2 = "5.0.0"
 
-# Templating & Frontend
-askama = "0.16.1"
-fluent-templates = "0.15.1"
-unic-langid = "0.9.6"
+# ✨ New Leptos Stack
+leptos = { version = "0.9.0-rc0", features = ["ssr"] }
+leptos_axum = "0.9.0-rc0"
+leptos_meta = { version = "0.9.0-rc0", features = ["ssr"] }
+leptos_router = { version = "0.9.0-rc0", features = ["ssr"] }
+leptos-fluent = { version = "0.3.1", features = ["ssr", "axum", "json"] }
 
 # System Diagnostics & Utility
 tracing = "0.1"
@@ -42,6 +44,21 @@ reqwest = { version = "0.13", features = ["json"] }
 http = "1.5.0"
 hex = "0.4.3"
 fluent-bundle = "0.16.0"
+sync_wrapper = "1.0.2"
 
 # workspace]
 # embers = [".", "migration"]
+
+[package.metadata.leptos]
+# The name used for output JS/WASM bundle files
+output-name = "game_admin_panel"
+# The IP and port the server binds to
+site-addr = "127.0.0.1:8080"
+# The port the browser client targets for hot-reloads
+reload-port = 3001
+# The directory where compiled client assets are stored
+site-root = "target/site"
+# The directory where the client WASM bundle output is written
+site-pkg-dir = "pkg"
+# The environment profile to launch under
+env = "DEV"

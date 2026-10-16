@@ -1,11 +1,14 @@
-﻿use axum::{extract::{State, Path}, Json, http::StatusCode};
+﻿use axum::{extract::{State, Path, FromRef}, Json, http::StatusCode};
 use sea_orm::{*};
 use uuid::Uuid;
 use crate::entities::server_status;
+use leptos::prelude::LeptosOptions; // ✨ Import LeptosOptions
 
-#[derive(Clone)]
+
+#[derive(Clone, FromRef)]
 pub struct AppState {
     pub db: DatabaseConnection,
+    pub leptos_options: LeptosOptions, // ✨ Add this field
 }
 
 // CREATE / UPDATE: Real-time telemetry sink
