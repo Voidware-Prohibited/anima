@@ -1,5 +1,5 @@
 use axum::{
-    extract::{Query, State},
+    extract::Query,
     middleware as axum_middleware, // ✨ FIX: Renamed to avoid name collision with 'mod middleware'
     response::Html,
     routing::{get, post},
