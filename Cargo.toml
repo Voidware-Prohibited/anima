@@ -5,60 +5,93 @@ edition = "2024"
 
 [dependencies]
 # Web Framework & Async Runtime
-axum = { version = "0.8.9", features = ["macros", "multipart", "tokio"] }
-tokio = { version = "1.53.3", features = ["full"] }
-tower = { version = "0.5.3", features = ["util"] }
-tower-http = { version = "0.7.1", features = ["fs", "trace", "cors"] }
+axum = { version = "0.8.9", features = ["macros", "multipart", "tokio"], optional = true }
+tokio = { version = "1.53.3", features = ["full"], optional = true }
+tower = { version = "0.5.3", features = ["util"], optional = true }
+tower-http = { version = "0.7.1", features = ["fs", "trace", "cors"], optional = true }
 
-# Database & ORM (Supports dual runtime parsing)
+# Database & ORM
 sea-orm = { version = "2.0.4", features = [
     "runtime-tokio-native-tls",
     "macros",
     "sqlx-sqlite",
     "sqlx-postgres"
-] }
+], optional = true }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 
 # Cryptography, Auth & Security
-argon2 = "0.6"
-jsonwebtoken = { version = "11", features = ["rust_crypto"] }
-hmac = "0.13.0"
-sha2 = "0.11.1"
-oauth2 = "5.0.0"
+argon2 = { version = "0.6", optional = true }
+jsonwebtoken = { version = "11", features = ["rust_crypto"], optional = true }
+hmac = { version = "0.13.0", optional = true }
+sha2 = { version = "0.11.1", optional = true }
+oauth2 = { version = "5.0.0", optional = true }
 
-# ✨ New Leptos Stack
-leptos = { version = "0.9.0-rc0", features = ["ssr"] }
-leptos_axum = "0.9.0-rc0"
-leptos_meta = { version = "0.9.0-rc0", features = ["ssr"] }
-leptos_router = { version = "0.9.0-rc0", features = ["ssr"] }
-leptos-fluent = { version = "0.3.1", features = ["ssr", "axum", "json"] }
+# Leptos 0.8 Stack (Rendering features controlled by [features] below)
+leptos = { version = "0.8.23" }
+leptos_axum = { version = "0.8.10", optional = true }
+leptos_meta = { version = "0.8.7" }
+leptos_router = { version = "0.8.17" }
+leptos-fluent = { version = "0.3.1", features = ["json5"] }
+wasm-bindgen = "0.2"
 
 # System Diagnostics & Utility
 tracing = "0.1"
-tracing-subscriber = { version = "0.3", features = ["env-filter"] }
-dotenvy = "0.15"
+tracing-subscriber = { version = "0.3", features = ["env-filter"], optional = true }
+dotenvy = { version = "0.15", optional = true }
 chrono = { version = "0.4", features = ["serde"] }
-uuid = { version = "1.0", features = ["v4", "serde"] }
-reqwest = { version = "0.13", features = ["json"] }
+uuid = { version = "1.0", features = ["v4", "serde", "js"] }
+reqwest = { version = "0.13", features = ["json"], optional = true }
 http = "1.5.0"
 hex = "0.4.3"
 fluent-bundle = "0.16.0"
-sync_wrapper = "1.0.2"
+sync_wrapper = { version = "1.0.2", optional = true }
 
-# workspace]
-# embers = [".", "migration"]
+[features]
+default = ["ssr"]
+hydrate = [
+    "leptos/hydrate"
+]
+ssr = [
+    "dep:axum",
+    "dep:tokio",
+    "dep:tower",
+    "dep:tower-http",
+    "dep:sea-orm",
+    "dep:argon2",
+    "dep:jsonwebtoken",
+    "dep:hmac",
+    "dep:sha2",
+    "dep:oauth2",
+    "dep:leptos_axum",
+    "dep:tracing-subscriber",
+    "dep:dotenvy",
+    "dep:reqwest",
+    "dep:sync_wrapper",
+    "leptos/ssr",
+    "leptos_meta/ssr",
+    "leptos_router/ssr",
+    "leptos-fluent/ssr",
+    "leptos-fluent/axum",
+]
+
+# [workspace]
+# members = [".", "migration"]
 
 [package.metadata.leptos]
-# The name used for output JS/WASM bundle files
 output-name = "game_admin_panel"
-# The IP and port the server binds to
 site-addr = "127.0.0.1:8080"
-# The port the browser client targets for hot-reloads
 reload-port = 3001
-# The directory where compiled client assets are stored
 site-root = "target/site"
-# The directory where the client WASM bundle output is written
 site-pkg-dir = "pkg"
-# The environment profile to launch under
-env = "DEV"
+# env = "DEV"
+watch-additional-files = ["locales"]
+
+# Tell cargo-leptos which features to pass to each target:
+bin-features = ["ssr"]
+bin-default-features = false
+lib-features = ["hydrate"]
+lib-default-features = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]

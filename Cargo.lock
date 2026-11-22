@@ -59,10 +59,10 @@ dependencies = [
  "hmac 0.13.0",
  "http",
  "jsonwebtoken",
- "leptos 0.9.0-rc0",
+ "leptos",
  "leptos-fluent",
  "leptos_axum",
- "leptos_meta 0.9.0-rc0",
+ "leptos_meta",
  "leptos_router",
  "oauth2",
  "reqwest 0.13.5",
@@ -77,6 +77,7 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "uuid",
+ "wasm-bindgen",
 ]
 
 [[package]]
@@ -189,7 +190,7 @@ dependencies = [
  "arrow-ord",
  "arrow-schema",
  "arrow-select",
- "atoi 3.1.0",
+ "atoi 3.1.1",
  "base64 0.23.1",
  "chrono",
  "half",
@@ -348,9 +349,9 @@ dependencies = [
 
 [[package]]
 name = "atoi"
-version = "3.1.0"
+version = "3.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7a8bbe9949e43a1edaa043038c68703b04774156afdfb62ba2cef5bf93d67be"
+checksum = "d12c37257553c19e9aee6cba77814fdc9e07844abfc8b3a2c377cd920ee5a993"
 dependencies = [
  "num-traits",
 ]
@@ -822,15 +823,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "convert_case"
-version = "0.12.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1af709f1f33454bf52eadfc8c78b3b9ef9cb26fb54d16dc9cd9a7299f899fd1b"
-dependencies = [
- "unicode-segmentation",
-]
-
-[[package]]
 name = "convert_case_extras"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -958,9 +950,9 @@ dependencies = [
 
 [[package]]
 name = "crypto-common"
-version = "0.1.7"
+version = "0.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a"
+checksum = "1bfb12502f3fc46cca1bb51ac28df9d618d813cdc3d2f25b9fe775a34af26bb3"
 dependencies = [
  "generic-array",
  "typenum",
@@ -1118,7 +1110,7 @@ checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
 dependencies = [
  "block-buffer 0.10.4",
  "const-oid 0.9.6",
- "crypto-common 0.1.7",
+ "crypto-common 0.1.6",
  "subtle",
 ]
 
@@ -1554,9 +1546,9 @@ dependencies = [
 
 [[package]]
 name = "generic-array"
-version = "0.14.7"
+version = "0.14.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a"
+checksum = "4bb6743198531e02858aeaea5398fcc883e71851fcbcb5a2f773e2fb6cb1edf2"
 dependencies = [
  "typenum",
  "version_check",
@@ -1635,7 +1627,7 @@ dependencies = [
  "futures-channel",
  "futures-core",
  "futures-sink",
- "gloo-utils 0.2.0",
+ "gloo-utils",
  "http",
  "js-sys",
  "pin-project",
@@ -1648,44 +1640,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "gloo-net"
-version = "0.7.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a6420f887c48417e9e86c6cf61274eb231830cccc100e49613f7952e269a1fe1"
-dependencies = [
- "futures-channel",
- "futures-core",
- "futures-sink",
- "gloo-utils 0.3.0",
- "http",
- "js-sys",
- "pin-project",
- "serde",
- "serde_json",
- "thiserror 2.0.21",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "web-sys",
-]
-
-[[package]]
 name = "gloo-utils"
 version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0b5555354113b18c547c1d3a98fbf7fb32a9ff4f6fa112ce823a21641a0ba3aa"
-dependencies = [
- "js-sys",
- "serde",
- "serde_json",
- "wasm-bindgen",
- "web-sys",
-]
-
-[[package]]
-name = "gloo-utils"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4202275d95a142fa209a1e35e91c250a710c5600731372cd3464a39ed01573d6"
 dependencies = [
  "js-sys",
  "serde",
@@ -1829,12 +1787,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c9356095b4b41197bba32173600e1582792cda618f65d12f68e2e77d273413c5"
 
 [[package]]
-name = "html-escape"
-version = "0.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "491194d601b4fa9fac3c9571e014070a0ad1bc3392d1bc10419695196a8b3cc3"
-
-[[package]]
 name = "http"
 version = "1.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1901,24 +1853,11 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "285b05858fe7d58c5eff059f7b46c228fd86996d996c59eb35fc0340d174f640"
 dependencies = [
  "futures",
- "or_poisoned",
- "pin-project-lite",
- "serde",
- "throw_error 0.3.1",
-]
-
-[[package]]
-name = "hydration_context"
-version = "0.4.0-rc0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a8b26a5daebd0c1de1c163bfecd2883837836411a7a05133e0cb0b52f8dd3333"
-dependencies = [
- "futures",
  "js-sys",
  "or_poisoned",
  "pin-project-lite",
  "serde",
- "throw_error 0.4.0-rc0",
+ "throw_error",
  "wasm-bindgen",
 ]
 
@@ -2196,15 +2135,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "itertools"
-version = "0.15.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8b4baf93f58d4425749ca49a51c50ebab072c5df6994d08fed93541c331481dc"
-dependencies = [
- "either",
-]
-
-[[package]]
 name = "itoa"
 version = "1.0.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2281,6 +2211,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "json5"
+version = "0.4.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "96b0db21af676c1ce64250b5f40f3ce2cf27e4e47cb91ed91eb6fe9350b430c1"
+dependencies = [
+ "pest",
+ "pest_derive",
+ "serde",
+]
+
+[[package]]
 name = "jsonwebtoken"
 version = "11.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2330,77 +2271,38 @@ dependencies = [
 
 [[package]]
 name = "leptos"
-version = "0.8.22"
+version = "0.8.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "713ee6895e3d1126ea9781280d01414f5643f3f201a949b71efffac07d735f00"
+checksum = "4b0f9f061ff585050a77e18b93a58d6c881c6785f473fc98924c4f77da50d891"
 dependencies = [
  "any_spawner",
- "cfg-if",
- "either_of",
- "futures",
- "hydration_context 0.3.2",
- "leptos_config 0.8.10",
- "leptos_dom 0.8.8",
- "leptos_hot_reload 0.8.7",
- "leptos_macro 0.8.19",
- "leptos_server 0.8.8",
- "oco_ref",
- "or_poisoned",
- "paste",
- "reactive_graph 0.2.16",
- "rustc-hash",
- "rustc_version",
- "send_wrapper",
- "serde",
- "serde_json",
- "serde_qs 0.15.0",
- "server_fn 0.8.13",
- "slotmap",
- "tachys 0.2.19",
- "thiserror 2.0.21",
- "throw_error 0.3.1",
- "typed-builder",
- "typed-builder-macro",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "wasm_split_helpers",
- "web-sys",
-]
-
-[[package]]
-name = "leptos"
-version = "0.9.0-rc0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c6c7a984e27b491f037a6b552a6a7b55b8f19395d6558b17c5231353ec8ce4be"
-dependencies = [
- "any_spawner",
- "base64 0.23.1",
+ "base64 0.22.1",
  "cfg-if",
  "either_of",
  "futures",
  "getrandom 0.4.3",
- "hydration_context 0.4.0-rc0",
- "leptos_config 0.9.0-rc0",
- "leptos_dom 0.9.0-rc0",
- "leptos_hot_reload 0.9.0-rc0",
- "leptos_macro 0.9.0-rc0",
- "leptos_server 0.9.0-rc0",
+ "hydration_context",
+ "leptos_config",
+ "leptos_dom",
+ "leptos_hot_reload",
+ "leptos_macro",
+ "leptos_server",
  "oco_ref",
  "or_poisoned",
  "paste",
- "rand 0.10.3",
- "reactive_graph 0.3.0-rc0",
+ "rand 0.9.5",
+ "reactive_graph",
  "rustc-hash",
  "rustc_version",
  "send_wrapper",
  "serde",
  "serde_json",
- "serde_qs 1.1.3",
- "server_fn 0.9.0-rc0",
+ "serde_qs",
+ "server_fn",
  "slotmap",
- "tachys 0.3.0-rc0",
+ "tachys",
  "thiserror 2.0.21",
- "throw_error 0.4.0-rc0",
+ "throw_error",
  "typed-builder",
  "typed-builder-macro",
  "wasm-bindgen",
@@ -2417,9 +2319,9 @@ checksum = "76a9b1c4c153c8549453cec5eeb55421e8943693a8af63c5c28ee2faab77dce3"
 dependencies = [
  "fluent-bundle",
  "fluent-templates",
- "leptos 0.8.22",
+ "leptos",
  "leptos-fluent-macros",
- "leptos_meta 0.8.7",
+ "leptos_meta",
  "wasm-bindgen",
  "web-sys",
 ]
@@ -2436,37 +2338,36 @@ dependencies = [
  "fluent-syntax",
  "fluent-templates",
  "globwalk",
+ "json5",
  "pathdiff",
  "proc-macro2",
  "quote",
  "serde",
- "serde_json",
  "syn 2.0.119",
  "walkdir",
 ]
 
 [[package]]
 name = "leptos_axum"
-version = "0.9.0-rc0"
+version = "0.8.10"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9f7a19f34a0bfb320409609237c0eec672ebfdfdb8b09e28c4bfd69916c3d5e9"
+checksum = "513e2dd5fe81512b53304429b9ca77cceb954d23af88921c0c33119380f07cbe"
 dependencies = [
  "any_spawner",
  "axum",
  "futures",
- "httpdate",
- "hydration_context 0.4.0-rc0",
- "leptos 0.9.0-rc0",
+ "hydration_context",
+ "leptos",
  "leptos_integration_utils",
- "leptos_macro 0.9.0-rc0",
- "leptos_meta 0.9.0-rc0",
+ "leptos_macro",
+ "leptos_meta",
  "leptos_router",
  "or_poisoned",
- "server_fn 0.9.0-rc0",
- "tachys 0.3.0-rc0",
+ "server_fn",
+ "tachys",
  "tokio",
  "tower",
- "tower-http 0.7.1",
+ "tower-http 0.6.11",
 ]
 
 [[package]]
@@ -2483,18 +2384,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "leptos_config"
-version = "0.9.0-rc0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "547b04b259e24676e616b6447b63cb2e522522051f6775c44c782d2540b806a9"
-dependencies = [
- "config",
- "serde",
- "thiserror 2.0.21",
- "typed-builder",
-]
-
-[[package]]
 name = "leptos_dom"
 version = "0.8.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2502,24 +2391,9 @@ checksum = "35742e9ed8f8aaf9e549b454c68a7ac0992536e06856365639b111f72ab07884"
 dependencies = [
  "js-sys",
  "or_poisoned",
- "reactive_graph 0.2.16",
+ "reactive_graph",
  "send_wrapper",
- "tachys 0.2.19",
- "wasm-bindgen",
- "web-sys",
-]
-
-[[package]]
-name = "leptos_dom"
-version = "0.9.0-rc0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d13a3e5f65433d01e36696fdd88e2d4fc11a73820556972cd81d29890c42230f"
-dependencies = [
- "js-sys",
- "or_poisoned",
- "reactive_graph 0.3.0-rc0",
- "send_wrapper",
- "tachys 0.3.0-rc0",
+ "tachys",
  "wasm-bindgen",
  "web-sys",
 ]
@@ -2543,83 +2417,41 @@ dependencies = [
 ]
 
 [[package]]
-name = "leptos_hot_reload"
-version = "0.9.0-rc0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "60ac286a7f529c19f77cc6705c1c2b11565d827ab23d2c5936fb6f886f477b81"
-dependencies = [
- "anyhow",
- "camino",
- "indexmap",
- "or_poisoned",
- "proc-macro2",
- "quote",
- "rstml",
- "serde",
- "syn 3.0.9",
- "walkdir",
-]
-
-[[package]]
 name = "leptos_integration_utils"
-version = "0.9.0-rc0"
+version = "0.8.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "842e343997b419ac10853032dcb1280cec1d843d7f44c9eee97f6542530f05af"
+checksum = "fd93f4fd62ee9845cc50b0925272bccce6fd18e8168c4ad8a4f50eef9a93f747"
 dependencies = [
  "futures",
- "hydration_context 0.4.0-rc0",
- "leptos 0.9.0-rc0",
- "leptos_config 0.9.0-rc0",
- "leptos_meta 0.9.0-rc0",
+ "hydration_context",
+ "leptos",
+ "leptos_config",
+ "leptos_meta",
  "leptos_router",
- "lru",
- "mime",
- "or_poisoned",
- "reactive_graph 0.3.0-rc0",
- "tokio",
+ "reactive_graph",
 ]
 
 [[package]]
 name = "leptos_macro"
-version = "0.8.19"
+version = "0.8.20"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0902af1e6947ffc7e906b7003a165f76f178dc711a47b74241025090b0c32a72"
+checksum = "0066e6f8003dbedea0900a2d7ad11734ab1a541330718866dd4b9a394a032127"
 dependencies = [
  "attribute-derive",
  "cfg-if",
  "convert_case 0.11.0",
  "convert_case_extras",
- "html-escape 0.2.15",
- "itertools 0.14.0",
- "leptos_hot_reload 0.8.7",
+ "html-escape",
+ "itertools",
+ "leptos_hot_reload",
  "prettyplease",
  "proc-macro2",
  "quote",
  "rstml",
  "rustc_version",
- "server_fn_macro 0.8.12",
+ "server_fn_macro",
  "syn 3.0.9",
  "uuid",
-]
-
-[[package]]
-name = "leptos_macro"
-version = "0.9.0-rc0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f13c5bc3c635d9c6f83e15494541612bf3c9aac4a0912b709bd8151d7189aebd"
-dependencies = [
- "attribute-derive",
- "convert_case 0.12.0",
- "html-escape 0.3.0",
- "itertools 0.15.0",
- "leptos_hot_reload 0.9.0-rc0",
- "prettyplease",
- "proc-macro2",
- "quote",
- "rstml",
- "rustc_version",
- "server_fn_macro 0.9.0-rc0",
- "syn 3.0.9",
 ]
 
 [[package]]
@@ -2630,22 +2462,7 @@ checksum = "987b1a07addba2647da43c0689408cccc0f428236b714ea606127b9e347d35d8"
 dependencies = [
  "futures",
  "indexmap",
- "leptos 0.8.22",
- "or_poisoned",
- "send_wrapper",
- "wasm-bindgen",
- "web-sys",
-]
-
-[[package]]
-name = "leptos_meta"
-version = "0.9.0-rc0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "67e6a47272482b377a50aac1f7e1fb9c9e6265edc1b4567fa28bb804b7376d4a"
-dependencies = [
- "futures",
- "indexmap",
- "leptos 0.9.0-rc0",
+ "leptos",
  "or_poisoned",
  "send_wrapper",
  "wasm-bindgen",
@@ -2654,23 +2471,23 @@ dependencies = [
 
 [[package]]
 name = "leptos_router"
-version = "0.9.0-rc0"
+version = "0.8.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "600d259c4b5bc5b9e601b943dcd670a2ab25967b8ac51b2b0b9929f3307c2b12"
+checksum = "f92787ebcb5f25af6a67513dacfd75cbffce5bda3f361e2e947c3fc4e3adc14b"
 dependencies = [
  "any_spawner",
  "either_of",
  "futures",
- "gloo-net 0.7.0",
+ "gloo-net",
  "js-sys",
- "leptos 0.9.0-rc0",
+ "leptos",
  "leptos_router_macro",
  "or_poisoned",
  "percent-encoding",
- "reactive_graph 0.3.0-rc0",
+ "reactive_graph",
  "rustc_version",
  "send_wrapper",
- "tachys 0.3.0-rc0",
+ "tachys",
  "thiserror 2.0.21",
  "url",
  "wasm-bindgen",
@@ -2679,13 +2496,13 @@ dependencies = [
 
 [[package]]
 name = "leptos_router_macro"
-version = "0.9.0-rc0"
+version = "0.8.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d1d9edf1acd4582dd336f0711d39d698d5a4a484a53b95613242b213bd12afbf"
+checksum = "1bb5c81012dcab0d5cc032a2da0a364a18ce74a0fbeb88f091e9b53a0679bc85"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 3.0.9",
+ "syn 2.0.119",
 ]
 
 [[package]]
@@ -2698,34 +2515,14 @@ dependencies = [
  "base64 0.22.1",
  "codee",
  "futures",
- "hydration_context 0.3.2",
+ "hydration_context",
  "or_poisoned",
- "reactive_graph 0.2.16",
+ "reactive_graph",
  "send_wrapper",
  "serde",
  "serde_json",
- "server_fn 0.8.13",
- "tachys 0.2.19",
-]
-
-[[package]]
-name = "leptos_server"
-version = "0.9.0-rc0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "44ae3756f8152ae7c768c39056e260632a021e54b2163b1410f50efc5123f9c5"
-dependencies = [
- "any_spawner",
- "base64 0.23.1",
- "codee",
- "futures",
- "hydration_context 0.4.0-rc0",
- "or_poisoned",
- "reactive_graph 0.3.0-rc0",
- "send_wrapper",
- "serde",
- "serde_json",
- "server_fn 0.9.0-rc0",
- "tachys 0.3.0-rc0",
+ "server_fn",
+ "tachys",
 ]
 
 [[package]]
@@ -2799,9 +2596,9 @@ checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 
 [[package]]
 name = "libsqlite3-sys"
-version = "0.30.1"
+version = "0.37.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2e99fb7a497b1e3339bc746195567ed8d3e24945ecd636e3619d20b9de9e9149"
+checksum = "b1f111c8c41e7c61a49cd34e44c7619462967221a6443b0ec299e0ac30cfb9b1"
 dependencies = [
  "cc",
  "pkg-config",
@@ -2834,12 +2631,6 @@ name = "log"
 version = "0.4.34"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6"
-
-[[package]]
-name = "lru"
-version = "0.18.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ef9ac18847474e638e3702b76c65d4eb93428471a74778ef0f1be711717f89b5"
 
 [[package]]
 name = "lru-slab"
@@ -3315,6 +3106,50 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
 
 [[package]]
+name = "pest"
+version = "2.9.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fd47a460a9cbc3b3429c7e22bf0d76653e779319bae45a499ca010c9a990bb23"
+dependencies = [
+ "memchr",
+ "psm",
+ "stacker",
+ "ucd-trie",
+]
+
+[[package]]
+name = "pest_derive"
+version = "2.9.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "203e46697708f7519ab1608393cf89239cafb46b8e6d08a8ffe359359b11ef44"
+dependencies = [
+ "pest",
+ "pest_generator",
+]
+
+[[package]]
+name = "pest_generator"
+version = "2.9.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e84ae6340a458d3d6cfc73cf328cf3cfe90b2484cd0de25eb66aa954615ed4d5"
+dependencies = [
+ "pest",
+ "pest_meta",
+ "proc-macro2",
+ "quote",
+ "syn 3.0.9",
+]
+
+[[package]]
+name = "pest_meta"
+version = "2.9.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b57f92f32b3dbce6598fd8f5cdf1f06a6072570b8103fa21728fa9036923e710"
+dependencies = [
+ "pest",
+]
+
+[[package]]
 name = "pgvector"
 version = "0.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3498,6 +3333,15 @@ dependencies = [
  "quote",
  "syn 3.0.9",
  "version_check",
+]
+
+[[package]]
+name = "psm"
+version = "0.1.24"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "200b9ff220857e53e184257720a14553b2f4aa02577d2ed9842d45d4b9654810"
+dependencies = [
+ "cc",
 ]
 
 [[package]]
@@ -3695,31 +3539,7 @@ dependencies = [
  "async-lock",
  "futures",
  "guardian",
- "hydration_context 0.3.2",
- "indexmap",
- "or_poisoned",
- "paste",
- "pin-project-lite",
- "rustc-hash",
- "rustc_version",
- "send_wrapper",
- "serde",
- "slotmap",
- "thiserror 2.0.21",
- "web-sys",
-]
-
-[[package]]
-name = "reactive_graph"
-version = "0.3.0-rc0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f341eb0a6541e99d85583c3289ad39f056436dfd2f50dca37a884039d4ca062c"
-dependencies = [
- "any_spawner",
- "async-lock",
- "futures",
- "guardian",
- "hydration_context 0.4.0-rc0",
+ "hydration_context",
  "indexmap",
  "or_poisoned",
  "paste",
@@ -3741,28 +3561,11 @@ checksum = "a29e469b556f25486678e9f5f65fa21a0351d98affde9a7eea9fee286bf8ebd6"
 dependencies = [
  "guardian",
  "indexmap",
- "itertools 0.14.0",
+ "itertools",
  "or_poisoned",
  "paste",
- "reactive_graph 0.2.16",
- "reactive_stores_macro 0.4.4",
- "rustc-hash",
- "send_wrapper",
-]
-
-[[package]]
-name = "reactive_stores"
-version = "0.5.0-rc0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "732b34d30d0319f53f4b4b6626b143cb4ca170e9f6f2797c62da5eeacfe73caa"
-dependencies = [
- "guardian",
- "indexmap",
- "itertools 0.15.0",
- "or_poisoned",
- "paste",
- "reactive_graph 0.3.0-rc0",
- "reactive_stores_macro 0.5.0-rc0",
+ "reactive_graph",
+ "reactive_stores_macro",
  "rustc-hash",
  "send_wrapper",
 ]
@@ -3777,18 +3580,6 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.119",
-]
-
-[[package]]
-name = "reactive_stores_macro"
-version = "0.5.0-rc0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8a2afab7e4046c4b701e5015d511e560d61abd3fcea02930f87e4660ae62c118"
-dependencies = [
- "convert_case 0.12.0",
- "proc-macro2",
- "quote",
- "syn 3.0.9",
 ]
 
 [[package]]
@@ -4109,9 +3900,9 @@ dependencies = [
 
 [[package]]
 name = "schannel"
-version = "0.1.29"
+version = "0.1.30"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "91c1b7e4904c873ef0710c1f407dde2e6287de2bebc1bbbf7d430bb7cbffd939"
+checksum = "9cb23c424d8ee841bb4d813677ca237e2a610067d594fec130f87d6093495ab5"
 dependencies = [
  "windows-sys 0.61.2",
 ]
@@ -4147,7 +3938,7 @@ dependencies = [
  "derive-where",
  "derive_more",
  "futures-util",
- "itertools 0.14.0",
+ "itertools",
  "log",
  "mac_address",
  "ouroboros",
@@ -4189,7 +3980,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "91fa8c81c20fc8cfe78d22d9a2721ca5ef151dc4a8a7b372de218aaba33733fa"
 dependencies = [
  "heck 0.5.0",
- "itertools 0.14.0",
+ "itertools",
  "pluralizer",
  "proc-macro2",
  "quote",
@@ -4386,18 +4177,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "serde_qs"
-version = "1.1.3"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "475b9310e272827d34113bf8679b6dfb7fa0023ee049764ba003f8f984e8b5d1"
-dependencies = [
- "itoa",
- "percent-encoding",
- "ryu",
- "serde",
-]
-
-[[package]]
 name = "serde_spanned"
 version = "1.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4424,46 +4203,13 @@ version = "0.8.13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "be8559dd05af1b5b7e363a150616589d5a88af5187273f7f331ba0dae8922812"
 dependencies = [
+ "axum",
  "base64 0.22.1",
  "bytes",
  "const-str",
  "const_format",
  "futures",
- "gloo-net 0.6.0",
- "http",
- "js-sys",
- "or_poisoned",
- "pin-project-lite",
- "rustc_version",
- "rustversion",
- "send_wrapper",
- "serde",
- "serde_json",
- "serde_qs 0.15.0",
- "server_fn_macro_default 0.8.6",
- "thiserror 2.0.21",
- "throw_error 0.3.1",
- "url",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "wasm-streams 0.5.0",
- "web-sys",
- "xxhash-rust",
-]
-
-[[package]]
-name = "server_fn"
-version = "0.9.0-rc0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "43bf20d4a56c4b3d78c3662dd0263675f646ca43d5d5355f2b407edbef103904"
-dependencies = [
- "axum",
- "base64 0.23.1",
- "bytes",
- "const-str",
- "const_format",
- "futures",
- "gloo-net 0.7.0",
+ "gloo-net",
  "http",
  "http-body-util",
  "hyper",
@@ -4476,18 +4222,17 @@ dependencies = [
  "send_wrapper",
  "serde",
  "serde_json",
- "serde_qs 1.1.3",
- "server_fn_macro_default 0.9.0-rc0",
+ "serde_qs",
+ "server_fn_macro_default",
  "thiserror 2.0.21",
- "throw_error 0.4.0-rc0",
+ "throw_error",
  "tokio",
  "tower",
  "tower-layer",
- "typed-builder",
  "url",
  "wasm-bindgen",
  "wasm-bindgen-futures",
- "wasm-streams 0.7.0",
+ "wasm-streams",
  "web-sys",
  "xxhash-rust",
 ]
@@ -4508,37 +4253,12 @@ dependencies = [
 ]
 
 [[package]]
-name = "server_fn_macro"
-version = "0.9.0-rc0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "134fcb4b9a251149173912d383a5fb087491a91210d50433d54aa0b274dcfd60"
-dependencies = [
- "const_format",
- "convert_case 0.12.0",
- "proc-macro2",
- "quote",
- "rustc_version",
- "syn 3.0.9",
- "xxhash-rust",
-]
-
-[[package]]
 name = "server_fn_macro_default"
 version = "0.8.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d9a4f81a0d855f279c3448243138a55cbfdd9851da9341b9c1e5971b90089e61"
 dependencies = [
- "server_fn_macro 0.8.12",
- "syn 3.0.9",
-]
-
-[[package]]
-name = "server_fn_macro_default"
-version = "0.9.0-rc0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b00e3addaf7647e656ed9418a7905bec5c5b65f6f7059886abc74d414e38766d"
-dependencies = [
- "server_fn_macro 0.9.0-rc0",
+ "server_fn_macro",
  "syn 3.0.9",
 ]
 
@@ -4895,6 +4615,19 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6ce2be8dc25455e1f91df71bfa12ad37d7af1092ae736f3a6cd0e37bc7810596"
 
 [[package]]
+name = "stacker"
+version = "0.1.25"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "707f49d46706bacf8a2b00d51dace3f9de527c13eec3778f570c411f89e69967"
+dependencies = [
+ "cc",
+ "cfg-if",
+ "libc",
+ "psm",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
 name = "static_assertions"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4999,53 +4732,21 @@ dependencies = [
  "either_of",
  "erased",
  "futures",
- "html-escape 0.2.15",
+ "html-escape",
  "indexmap",
- "itertools 0.14.0",
+ "itertools",
  "js-sys",
  "next_tuple",
  "oco_ref",
  "or_poisoned",
  "paste",
- "reactive_graph 0.2.16",
- "reactive_stores 0.4.4",
+ "reactive_graph",
+ "reactive_stores",
  "rustc-hash",
  "rustc_version",
  "send_wrapper",
  "slotmap",
- "throw_error 0.3.1",
- "wasm-bindgen",
- "web-sys",
-]
-
-[[package]]
-name = "tachys"
-version = "0.3.0-rc0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9705b7ad5e642b1ea8256a19bd86eec799160be8b13964623a1abeb61e7a5210"
-dependencies = [
- "any_spawner",
- "async-trait",
- "const_str_slice_concat",
- "drain_filter_polyfill",
- "either_of",
- "erased",
- "futures",
- "html-escape 0.3.0",
- "indexmap",
- "itertools 0.15.0",
- "js-sys",
- "next_tuple",
- "oco_ref",
- "or_poisoned",
- "paste",
- "reactive_graph 0.3.0-rc0",
- "reactive_stores 0.5.0-rc0",
- "rustc-hash",
- "rustc_version",
- "send_wrapper",
- "slotmap",
- "throw_error 0.4.0-rc0",
+ "throw_error",
  "wasm-bindgen",
  "web-sys",
 ]
@@ -5117,15 +4818,6 @@ name = "throw_error"
 version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "dc0ed6038fcbc0795aca7c92963ddda636573b956679204e044492d2b13c8f64"
-dependencies = [
- "pin-project-lite",
-]
-
-[[package]]
-name = "throw_error"
-version = "0.4.0-rc0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ef44aa60615e1df932663e55c4522d13609d19cfb3efa617ba11826553b30f06"
 dependencies = [
  "pin-project-lite",
 ]
@@ -5336,10 +5028,19 @@ checksum = "4cfcf7e2740e6fc6d4d688b4ef00650406bb94adf4731e43c096c3a19fe40840"
 dependencies = [
  "bitflags",
  "bytes",
+ "futures-core",
  "futures-util",
  "http",
  "http-body",
+ "http-body-util",
+ "http-range-header",
+ "httpdate",
+ "mime",
+ "mime_guess",
+ "percent-encoding",
  "pin-project-lite",
+ "tokio",
+ "tokio-util",
  "tower",
  "tower-layer",
  "tower-service",
@@ -5502,6 +5203,12 @@ name = "typenum"
 version = "1.20.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
+
+[[package]]
+name = "ucd-trie"
+version = "0.1.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2896d95c02a80c6d6a5d6e953d479f5ddf2dfdb6a244441010e373ac0fb88971"
 
 [[package]]
 name = "unic-langid"
@@ -5742,19 +5449,6 @@ name = "wasm-streams"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9d1ec4f6517c9e11ae630e200b2b65d193279042e28edd4a2cda233e46670bbb"
-dependencies = [
- "futures-util",
- "js-sys",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "web-sys",
-]
-
-[[package]]
-name = "wasm-streams"
-version = "0.7.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "94ce9bdac782bbca70d6ac48a3ba18b873c848a706d6dc3bd9a03c1b96f04693"
 dependencies = [
  "futures-util",
  "js-sys",

@@ -1,8 +1,11 @@
 ﻿use axum::{extract::{State, Path, FromRef}, Json, http::StatusCode};
+use axum::response::IntoResponse;
 use sea_orm::{*};
 use uuid::Uuid;
 use crate::entities::server_status;
-use leptos::prelude::LeptosOptions; // ✨ Import LeptosOptions
+use leptos::prelude::LeptosOptions;
+use serde_json::json;
+// ✨ Import LeptosOptions
 
 
 #[derive(Clone, FromRef)]
@@ -11,8 +14,33 @@ pub struct AppState {
     pub leptos_options: LeptosOptions, // ✨ Add this field
 }
 
+pub async fn health_check(State(state): State<AppState>) -> impl IntoResponse {
+    match state.db.ping().await {
+        Ok(_) => (
+            StatusCode::OK,
+            Json(json!({
+                "status": "healthy",
+                "database": "connected",
+                "service": env!("CARGO_PKG_NAME"),
+                "version": env!("CARGO_PKG_VERSION"),
+            })),
+        ),
+        Err(err) => {
+            tracing::error!("Health check database ping failed: {}", err);
+            (
+                StatusCode::SERVICE_UNAVAILABLE,
+                Json(json!({
+                    "status": "degraded",
+                    "database": "disconnected",
+                    "error": err.to_string(),
+                })),
+            )
+        }
+    }
+}
+
 // CREATE / UPDATE: Real-time telemetry sink
-pub async fn upsert_server_status(
+pub async fn update_server_status(
     State(state): State<AppState>,
     Json(payload): Json<server_status::Model>,
 ) -> Result<Json<server_status::Model>, StatusCode> {

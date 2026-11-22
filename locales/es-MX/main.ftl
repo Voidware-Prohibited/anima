@@ -1,8 +1,8 @@
-﻿dashboard-title = Game Orchestration Portal
-navbar-brand = 🎮 CoreServer Admin
+dashboard-title = Game Orchestration Portal
+navbar-brand = CoreServer Admin
 language-select = Language
-fleet-health-title = Fleet Core Health
-fleet-health-status = Healthy
+fleet-health-title = Salud de Fleet Core
+fleet-health-status = Bueno
 player-load-title = Global Player Load
 broadcast-title = Broadcast System Core Notification
 broadcast-placeholder = Issue network notice...
