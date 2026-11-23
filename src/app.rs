@@ -1,6 +1,8 @@
-﻿use crate::components::user_menu::UserMenu;
+﻿use crate::components::navmenu::NavMenu;
+use crate::components::user_menu::UserMenu;
 use crate::pages::dashboard::Dashboard;
 use crate::components::hamburger_button::HamburgerButton;
+use crate::components::footer::Footer;
 use crate::config::SiteConfig;
 use crate::pages::login::LoginPage;
 use leptos::prelude::*;
@@ -57,6 +59,7 @@ pub fn shell(options: LeptosOptions) -> impl IntoView {
             <body class="bg-base-300 min-h-screen">
                 <App />
             </body>
+            <Footer />
         </html>
     }
 }
@@ -101,14 +104,7 @@ fn MainLayout() -> impl IntoView {
                 </div>
 
                 <div class="flex items-right navwrapper">
-                    <nav aria-label="Main Navigation" class="navmenu">
-                        <ul class="menu menu-vertical md:menu-horizontal bg-base-100 rounded-box shadow-md w-56 md:w-auto">
-                          <li><a class="active" href="/">Home</a></li>
-                          <li><a>Products</a></li>
-                          <li><a>Resources</a></li>
-                          <li><a>Pricing</a></li>
-                        </ul>
-                    </nav>
+                    <NavMenu />
                     <div class="flex-none flex items-center gap-2 navsettings">
                         // Sun / Moon Theme Toggle Button
                         <button type="button" class="btn btn-ghost btn-circle btn-sm" aria-label="Toggle color theme" on:click=move |_| is_dark.update(|dark| *dark = !*dark)>

@@ -14,7 +14,7 @@ pub fn UserMenu() -> impl IntoView {
     });
 
     view! {
-        <div class="flex items-center ml-2">
+        <div class="flex items-center ml-2 usermenu">
             <Suspense fallback=move || view! { <div class="skeleton w-9 h-9 rounded-full"></div> }>
                 {move || {
                     user_resource.get().map(|res| match res {

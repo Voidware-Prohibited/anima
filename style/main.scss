@@ -2,17 +2,26 @@
   height: 60px;
 }
 
+.nav-trigger {
+  display: none;
+}
+
 .navwrapper {
-  display: flex;
-  float: right;
+  margin-left: auto;
 }
 
 .navmenu {
-  float: left;
+  display: inline;
 }
 
 .navsettings {
-  float: left;
+  display: inline-flex;
+  vertical-align: middle;
+  height: fit-content;
+}
+
+.usermenu {
+  display: inline;
 }
 
 /* Reset DaisyUI's default inline tree styling on nested submenus */
@@ -48,4 +57,11 @@
 .menu li:focus-within > ul.flyout-submenu {
   display: flex;
   flex-direction: column;
+}
+
+/* Responsive Breakpoint */
+@media (max-width: 768px) {
+  .nav-trigger {
+    display: inline;
+  }
 }
