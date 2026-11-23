@@ -7,12 +7,7 @@ use leptos::prelude::LeptosOptions;
 use serde_json::json;
 // ✨ Import LeptosOptions
 
-
-#[derive(Clone, FromRef)]
-pub struct AppState {
-    pub db: DatabaseConnection,
-    pub leptos_options: LeptosOptions, // ✨ Add this field
-}
+use crate::auth::AppState;
 
 pub async fn health_check(State(state): State<AppState>) -> impl IntoResponse {
     match state.db.ping().await {

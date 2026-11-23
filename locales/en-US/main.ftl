@@ -1,4 +1,9 @@
+window-title = ANIMA API
+header-title = Anima API
 dashboard-title = Game Orchestration Portal
+admin = Admin
+status = Status
+replay-disk-usage = Replay Disk Usage
 navbar-brand = CoreServer Admin
 language-select = Language
 fleet-health-title = Fleet Core Health

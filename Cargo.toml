@@ -11,12 +11,8 @@ tower = { version = "0.5.3", features = ["util"], optional = true }
 tower-http = { version = "0.7.1", features = ["fs", "trace", "cors"], optional = true }
 
 # Database & ORM
-sea-orm = { version = "2.0.4", features = [
-    "runtime-tokio-native-tls",
-    "macros",
-    "sqlx-sqlite",
-    "sqlx-postgres"
-], optional = true }
+sea-orm = { version = "2.0.4", features = ["runtime-tokio-rustls", "macros", "sqlx-sqlite", "sqlx-postgres"], optional = true }
+figment = { version = "0.10", features = ["toml", "env"], optional = true }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
 
@@ -26,6 +22,8 @@ jsonwebtoken = { version = "11", features = ["rust_crypto"], optional = true }
 hmac = { version = "0.13.0", optional = true }
 sha2 = { version = "0.11.1", optional = true }
 oauth2 = { version = "5.0.0", optional = true }
+tower-sessions = { version = "0.15", optional = true }
+tower-sessions-sqlx-store = { version = "0.15", features = ["postgres"], optional = true } # Or memory store for dev
 
 # Leptos 0.8 Stack (Rendering features controlled by [features] below)
 leptos = { version = "0.8.23" }
@@ -41,11 +39,18 @@ tracing-subscriber = { version = "0.3", features = ["env-filter"], optional = tr
 dotenvy = { version = "0.15", optional = true }
 chrono = { version = "0.4", features = ["serde"] }
 uuid = { version = "1.0", features = ["v4", "serde", "js"] }
-reqwest = { version = "0.13", features = ["json"], optional = true }
+hex = "0.4.3"
+tokio-util = { version = "0.7", features = ["io"], optional = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+getrandom = { version = "0.3", features = ["wasm_js"] }
+
+reqwest = { version = "0.13", features = ["json", "stream"], optional = true }
 http = "1.5.0"
 hex = "0.4.3"
 fluent-bundle = "0.16.0"
 sync_wrapper = { version = "1.0.2", optional = true }
+console_error_panic_hook = "0.1.7"
 
 [features]
 default = ["ssr"]
@@ -63,29 +68,37 @@ ssr = [
     "dep:hmac",
     "dep:sha2",
     "dep:oauth2",
+    "dep:tower-sessions",
+    "dep:tower-sessions-sqlx-store",
+    "dep:tokio-util",
     "dep:leptos_axum",
     "dep:tracing-subscriber",
     "dep:dotenvy",
     "dep:reqwest",
     "dep:sync_wrapper",
+    "dep:figment",
     "leptos/ssr",
     "leptos_meta/ssr",
     "leptos_router/ssr",
     "leptos-fluent/ssr",
     "leptos-fluent/axum",
 ]
+figment = ["dep:figment"]
 
 # [workspace]
 # members = [".", "migration"]
 
 [package.metadata.leptos]
-output-name = "game_admin_panel"
+output-name = "anima"
 site-addr = "127.0.0.1:8080"
 reload-port = 3001
 site-root = "target/site"
 site-pkg-dir = "pkg"
 # env = "DEV"
 watch-additional-files = ["locales"]
+style-file = "style/main.scss"
+# Folder for static images/fonts:
+assets-dir = "public"
 
 # Tell cargo-leptos which features to pass to each target:
 bin-features = ["ssr"]
@@ -95,3 +108,8 @@ lib-default-features = false
 
 [lib]
 crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "anima"
+path = "src/main.rs"
+required-features = ["ssr"]

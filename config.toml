@@ -1,0 +1,8 @@
+﻿[site]
+title = "ANIMA API Dashboard"
+subtitle = "Internal Management Dashboard"
+support_email = "support@://example.com"
+
+[server]
+host = "127.0.0.1"
+port = 8080

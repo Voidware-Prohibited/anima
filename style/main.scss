@@ -1,0 +1,51 @@
+.navbar{
+  height: 60px;
+}
+
+.navwrapper {
+  display: flex;
+  float: right;
+}
+
+.navmenu {
+  float: left;
+}
+
+.navsettings {
+  float: left;
+}
+
+/* Reset DaisyUI's default inline tree styling on nested submenus */
+.menu li > ul.flyout-submenu {
+  position: absolute;
+  margin-left: 0;
+  padding-left: 0.5rem;
+  display: none;
+}
+
+/* Remove DaisyUI's vertical tree guide line on nested menus */
+.menu li > ul.flyout-submenu::before {
+  display: none;
+}
+
+/* Show submenu when parent <li> is hovered or focused */
+.menu li:hover > ul.flyout-submenu,
+.menu li:focus-within > ul.flyout-submenu {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu li > ul.flyout-submenu {
+  position: absolute;
+  margin-left: 0;
+  padding: 0.5rem;
+  display: none;
+}
+.menu li > ul.flyout-submenu::before {
+  display: none;
+}
+.menu li:hover > ul.flyout-submenu,
+.menu li:focus-within > ul.flyout-submenu {
+  display: flex;
+  flex-direction: column;
+}
