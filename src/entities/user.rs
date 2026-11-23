@@ -17,8 +17,10 @@ pub enum Role {
 pub struct Model {
     #[sea_orm(primary_key, auto_increment = false)]
     pub id: Uuid,
-    pub oauth_provider_id: String,
+    pub oauth_provider_id: Option<String>,
     pub username: String,
+    pub password_hash: Option<String>,
+    pub avatar_url: Option<String>,
     pub role: Role,
 }
 

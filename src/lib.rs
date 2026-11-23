@@ -1,9 +1,9 @@
 ﻿pub mod app;
-
-#[cfg(feature = "ssr")]
 pub mod auth;
-
+pub mod components;
 pub mod config;
+pub mod pages;
+
 #[cfg(feature = "ssr")]
 pub mod entities;
 #[cfg(feature = "ssr")]

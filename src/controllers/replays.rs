@@ -15,10 +15,11 @@ use uuid::Uuid;
 
 use crate::auth::{AppState, CurrentUser, RequireAdmin};
 use crate::entities::{replay, user::Role};
+use crate::entities::replay::{Entity as Replay};
 
 // PUBLIC: List public replays
 pub async fn list_public_replays(State(state): State<AppState>) -> Result<Json<Vec<replay::Model>>, StatusCode> {
-    let replays = replay::Entity::find()
+    let replays = Replay::find()
         .filter(replay::Column::IsPublic.eq(true))
         .all(&state.db)
         .await
@@ -27,6 +28,7 @@ pub async fn list_public_replays(State(state): State<AppState>) -> Result<Json<V
 }
 
 // PROTECTED: Stream upload replay file
+#[axum::debug_handler]
 pub async fn upload_replay(
     CurrentUser(user): CurrentUser,
     State(state): State<AppState>,
@@ -37,14 +39,35 @@ pub async fn upload_replay(
     let mut title = String::from("Untitled Replay");
     let mut map_name = String::from("Unknown");
 
-    while let Some(mut field) = multipart.next_field().await.map_err(|_| StatusCode::BAD_REQUEST)? {
-        match field.name() {
-            Some("title") => title = field.text().await.unwrap_or(title),
-            Some("map_name") => map_name = field.text().await.unwrap_or(map_name),
-            Some("file") => {
-                let mut file = File::create(&file_path).await.map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
-                while let Some(chunk) = field.chunk().await.map_err(|_| StatusCode::BAD_REQUEST)? {
-                    file.write_all(&chunk).await.map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
+    while let Some(mut field) = multipart
+        .next_field()
+        .await
+        .map_err(|_| StatusCode::BAD_REQUEST)?
+    {
+        let field_name = field.name().unwrap_or_default().to_string();
+        match field_name.as_str() {
+            "title" => {
+                if let Ok(val) = field.text().await {
+                    title = val;
+                }
+            }
+            "map_name" => {
+                if let Ok(val) = field.text().await {
+                    map_name = val;
+                }
+            }
+            "file" => {
+                let mut file = File::create(&file_path)
+                    .await
+                    .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
+                while let Some(chunk) = field
+                    .chunk()
+                    .await
+                    .map_err(|_| StatusCode::BAD_REQUEST)?
+                {
+                    file.write_all(&chunk)
+                        .await
+                        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
                 }
             }
             _ => {}
@@ -62,9 +85,14 @@ pub async fn upload_replay(
         created_at: Set(chrono::Utc::now()),
     };
 
-    let saved = new_replay.insert(&state.db).await.map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
+    let saved = new_replay
+        .insert(&state.db)
+        .await
+        .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?;
+
     Ok(Json(saved))
 }
+
 
 // PUBLIC (if public) or PROTECTED: Stream download
 pub async fn download_replay(

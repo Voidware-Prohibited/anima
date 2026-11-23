@@ -36,9 +36,19 @@ async fn main() {
     let db_url = std::env::var("DATABASE_URL")
         .expect("CRITICAL: DATABASE_URL must be set inside environment configuration matrix.");
 
+    use migration::{Migrator, MigratorTrait};
+
     let db: DatabaseConnection = Database::connect(db_url)
         .await
         .expect("CRITICAL: Failed to initialize unified connection pool to backing database stack.");
+
+    // 1. Apply any pending database migrations
+    Migrator::up(&db, None)
+        .await
+        .expect("CRITICAL: Failed running database migrations");
+
+    // Seeds the default admin user if it doesn't exist yet
+    anima::auth::ensure_default_admin(&db).await;
 
     // 3. Load Full-Stack Framework Engine settings directly from Cargo.toml
     let conf = leptos::config::get_configuration(Some("Cargo.toml")).unwrap();
@@ -89,6 +99,8 @@ async fn main() {
 
     // 6. Assemble full application router
     let app = Router::new()
+        .route("/auth/oauth/login", get(controllers::oauth::oauth_login))
+        .route("/auth/oauth/callback", get(controllers::oauth::oauth_callback))
         .nest("/api/v1", public_api_routes)
         .nest("/api/v1", protected_replay_routes)
         .nest("/api/v1/secure", hmac_api_routes)
@@ -97,8 +109,10 @@ async fn main() {
             routes,
             {
                 let config = app_config.clone();
+                let state = shared_state.clone();
                 move || {
                     provide_context(config.clone());
+                    provide_context(state.clone());
                 }
             },
             {
