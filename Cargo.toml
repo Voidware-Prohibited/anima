@@ -4,26 +4,47 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-# Web Framework & Async Runtime
+# Web Framework & Async Runtime (SSR / Backend only)
 axum = { version = "0.8.9", features = ["macros", "multipart", "tokio"], optional = true }
 tokio = { version = "1.53.3", features = ["full"], optional = true }
 tower = { version = "0.5.3", features = ["util"], optional = true }
 tower-http = { version = "0.7.1", features = ["fs", "trace", "cors"], optional = true }
+
+# Async & gRPC (SSR / Backend only)
+tokio-stream = { version = "0.1", optional = true }
+tonic = { version = "0.12", features = ["tls", "transport"], optional = true }
+prost = { version = "0.13", optional = true }
+prost-types = { version = "0.13", optional = true }
 
 # Database & ORM
 sea-orm = { version = "2.0.4", features = ["runtime-tokio-rustls", "macros", "sqlx-sqlite", "sqlx-postgres"], optional = true }
 figment = { version = "0.10", features = ["toml", "env"], optional = true }
 serde = { version = "1.0.229", features = ["derive"] }
 serde_json = "1.0.154"
+clap = { version = "4.5", features = ["derive"], optional = true }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"], optional = true }
+anyhow = { version = "1.0", optional = true }
+
+# TLS, Certs & Crypto (SSR / Backend only)
+rustls = { version = "0.23", features = ["ring"], optional = true }
+tokio-rustls = { version = "0.26", optional = true }
+rustls-pemfile = { version = "2.2", optional = true }
+rcgen = { version = "0.13", features = ["x509-parser", "pem"], optional = true }
+x509-parser = { version = "0.16", optional = true }
+arc-swap = { version = "1.7", optional = true }
+sha2 = { version = "0.11.1", optional = true }
+hex = "0.4.3"
+rand = { version = "0.8", optional = true }
 
 # Cryptography, Auth & Security
 argon2 = { version = "0.6", optional = true }
 jsonwebtoken = { version = "11", features = ["rust_crypto"], optional = true }
 hmac = { version = "0.13.0", optional = true }
-sha2 = { version = "0.11.1", optional = true }
+
 oauth2 = { version = "5.0.0", optional = true }
 tower-sessions = { version = "0.15", optional = true }
-tower-sessions-sqlx-store = { version = "0.15", features = ["postgres"], optional = true } # Or memory store for dev
+tower-sessions-sqlx-store = { version = "0.15", features = ["postgres"], optional = true }
 
 # Leptos 0.8 Stack (Rendering features controlled by [features] below)
 leptos = { version = "0.8.23" }
@@ -34,36 +55,47 @@ leptos-fluent = { version = "0.3.1", features = ["json5"] }
 wasm-bindgen = "0.2"
 
 # System Diagnostics & Utility
-tracing = "0.1"
-tracing-subscriber = { version = "0.3", features = ["env-filter"], optional = true }
 dotenvy = { version = "0.15", optional = true }
 chrono = { version = "0.4", features = ["serde"] }
 uuid = { version = "1.0", features = ["v4", "serde", "js"] }
-hex = "0.4.3"
+
 tokio-util = { version = "0.7", features = ["io"], optional = true }
 rand_core = "0.10.1"
-migration  = { path = "migration", optional = true }
+migration = { path = "migration", optional = true }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]
 getrandom = { version = "0.3", features = ["wasm_js"] }
-
+getrandom_02 = { package = "getrandom", version = "0.2", features = ["js"] }
 reqwest = { version = "0.13", features = ["json", "stream"], optional = true }
 http = "1.5.0"
-hex = "0.4.3"
 fluent-bundle = "0.16.0"
 sync_wrapper = { version = "1.0.2", optional = true }
 console_error_panic_hook = "0.1.7"
 
+[build-dependencies]
+tonic-build = "0.12"
+
 [features]
-default = ["ssr"]
-hydrate = [
-    "leptos/hydrate"
-]
+default = []
+hydrate = ["leptos/hydrate"]
 ssr = [
     "dep:axum",
     "dep:tokio",
+    "dep:tokio-stream",
     "dep:tower",
     "dep:tower-http",
+    "dep:tonic",
+    "dep:prost",
+    "dep:prost-types",
+    "dep:rustls",
+    "dep:tokio-rustls",
+    "dep:rustls-pemfile",
+    "dep:rcgen",
+    "dep:x509-parser",
+    "dep:arc-swap",
+    "dep:rand",
+    "dep:clap",
+    "dep:anyhow",
     "dep:sea-orm",
     "dep:argon2",
     "dep:jsonwebtoken",
@@ -97,13 +129,10 @@ site-addr = "127.0.0.1:8080"
 reload-port = 3001
 site-root = "target/site"
 site-pkg-dir = "pkg"
-# env = "DEV"
 watch-additional-files = ["locales"]
 style-file = "style/main.scss"
-# Folder for static images/fonts:
 assets-dir = "public"
 
-# Tell cargo-leptos which features to pass to each target:
 bin-features = ["ssr"]
 bin-default-features = false
 lib-features = ["hydrate"]

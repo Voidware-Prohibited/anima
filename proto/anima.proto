@@ -1,0 +1,97 @@
+﻿syntax = "proto3";
+package anima.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// 1. Unauthenticated (Bootstrap TLS) Onboarding Service
+service BootstrapService {
+  // Generates an Ed25519 keypair locally and returns a CSR if setup_token matches
+  rpc EnrollNode (EnrollNodeRequest) returns (EnrollNodeResponse);
+  // Persists signed node.crt + ca.crt received from the wizard and triggers mTLS switchover
+  rpc FinalizeEnrollment (FinalizeEnrollmentRequest) returns (FinalizeEnrollmentResponse);
+}
+
+message EnrollNodeRequest {
+  string setup_token = 1;
+  string node_id = 2;
+  string scope = 3;
+}
+
+message EnrollNodeResponse {
+  bytes csr_pem = 1;
+}
+
+message FinalizeEnrollmentRequest {
+  string setup_token = 1;
+  bytes node_cert_pem = 2;
+  bytes ca_cert_pem = 3;
+}
+
+message FinalizeEnrollmentResponse {
+  bool accepted = 1;
+}
+
+// 2. Authenticated (mTLS) Control, Renewal, Bulk Telemetry & Health Service
+service NodeService {
+  // Dedicated urgent control RPCs (isolated from bulk telemetry)
+  rpc ExecuteControlAction (ControlActionRequest) returns (ControlActionResponse);
+
+  // Zero-downtime certificate renewal RPC
+  rpc RenewCertificate (RenewCertificateRequest) returns (RenewCertificateResponse);
+
+  // High-throughput bulk telemetry/state event stream
+  rpc StreamBulkEvents (stream EventBatch) returns (stream BulkAck);
+
+  // Bidirectional persistent health & RTT stream
+  rpc BidirectionalHealth (stream HealthPing) returns (stream HealthPong);
+}
+
+message ControlActionRequest {
+  string action_id = 1;
+  string command = 2; // e.g. "RESTART_INSTANCE", "DRAIN_NODE"
+  string target_id = 3;
+}
+
+message ControlActionResponse {
+  string action_id = 1;
+  bool success = 2;
+  string detail = 3;
+}
+
+message RenewCertificateRequest {
+  bytes csr_pem = 1;
+}
+
+message RenewCertificateResponse {
+  bytes node_cert_pem = 1;
+  bytes ca_cert_pem = 2;
+}
+
+message EventBatch {
+  uint64 batch_seq = 1;
+  repeated TelemetryEvent events = 2;
+}
+
+message TelemetryEvent {
+  string server_id = 1;
+  string event_type = 2;
+  bytes payload_json = 3;
+  google.protobuf.Timestamp timestamp = 4;
+}
+
+message BulkAck {
+  uint64 acked_batch_seq = 1;
+}
+
+message HealthPing {
+  uint64 seq = 1;
+  int64 sent_at_ms = 2;
+  float cpu_percent = 3;
+  uint64 memory_used_bytes = 4;
+}
+
+message HealthPong {
+  uint64 seq = 1;
+  int64 echoed_sent_at_ms = 2;
+  int64 server_now_ms = 3;
+}

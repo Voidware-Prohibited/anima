@@ -7,9 +7,13 @@ async fn main() {
         routing::{delete, get, patch, post},
         Router,
     };
+    use clap::Parser;
     use leptos::prelude::*;
     use leptos_axum::{generate_route_list, LeptosRoutes};
+    use migration::{Migrator, MigratorTrait};
     use sea_orm::{Database, DatabaseConnection};
+    use std::net::SocketAddr;
+    use std::path::PathBuf;
     use std::sync::Arc;
     use tower_http::services::ServeDir;
     use tower_sessions::{MemoryStore, SessionManagerLayer};
@@ -22,10 +26,38 @@ async fn main() {
         middleware,
     };
 
+    let _ = rustls::crypto::ring::default_provider().install_default();
+    #[derive(Parser, Debug)]
+    #[command(name = "anima", about = "Anima Game Server Web Panel & gRPC Node")]
+    struct AnimaCli {
+        /// Offline manual fallback: generate Ed25519 keypair + node.csr and exit
+        #[arg(long)]
+        gen_csr: bool,
+
+        #[arg(long, default_value = "anima-node-01")]
+        node_id: String,
+
+        #[arg(long, default_value = "./certs")]
+        cert_dir: PathBuf,
+
+        #[arg(long, default_value = "0.0.0.0:50051")]
+        grpc_addr: SocketAddr,
+    }
+
     dotenvy::dotenv().ok();
+
     tracing_subscriber::fmt()
         .with_env_filter(tracing_subscriber::EnvFilter::from_default_env())
         .init();
+
+    // 0. Parse CLI flags first so `--gen-csr` works offline without needing a database
+    let cli = AnimaCli::parse();
+    if cli.gen_csr {
+        anima::grpc::run_offline_csr_cli(&cli.cert_dir, &cli.node_id)
+            .await
+            .expect("CRITICAL: Failed to generate offline CSR");
+        return;
+    }
 
     // 1. Load application configuration from config.toml (with APP_ env overrides)
     let app_config = Arc::new(
@@ -36,13 +68,11 @@ async fn main() {
     let db_url = std::env::var("DATABASE_URL")
         .expect("CRITICAL: DATABASE_URL must be set inside environment configuration matrix.");
 
-    use migration::{Migrator, MigratorTrait};
-
     let db: DatabaseConnection = Database::connect(db_url)
         .await
         .expect("CRITICAL: Failed to initialize unified connection pool to backing database stack.");
 
-    // 1. Apply any pending database migrations
+    // Apply any pending database migrations
     Migrator::up(&db, None)
         .await
         .expect("CRITICAL: Failed running database migrations");
@@ -54,6 +84,9 @@ async fn main() {
     let conf = leptos::config::get_configuration(Some("Cargo.toml")).unwrap();
     let leptos_options = conf.leptos_options;
     let addr = leptos_options.site_addr;
+
+    // Clone DB handle before moving into AppState so the gRPC node task can share the pool
+    let grpc_db = db.clone();
 
     // 4. Unified AppState (Clone + FromRef) for both Axum handlers and Leptos SSR
     let shared_state = AppState {
@@ -127,7 +160,16 @@ async fn main() {
         .layer(session_layer)
         .with_state(shared_state);
 
-    // Defaults to `site-addr` from Cargo.toml (127.0.0.1:8080) unless overridden by SERVER_BIND_ADDR
+    // 7. Spawn gRPC Node Server (Bootstrap TLS -> mTLS with ArcSwap & Bulk Workers)
+    let grpc_cert_dir = cli.cert_dir.clone();
+    let grpc_addr = cli.grpc_addr;
+    tokio::spawn(async move {
+        if let Err(e) = anima::grpc::run_grpc_node(grpc_db, grpc_cert_dir, grpc_addr).await {
+            tracing::error!("Anima gRPC Node server exited with error: {e}");
+        }
+    });
+
+    // 8. Start Axum HTTP/SSR Web Server
     let bind_addr =
         std::env::var("SERVER_BIND_ADDR").unwrap_or_else(|_| addr.to_string());
     let listener = tokio::net::TcpListener::bind(&bind_addr).await.unwrap();
