@@ -24,6 +24,27 @@
   display: inline;
 }
 
+.block {
+  display: flex;
+}
+
+.inline {
+  display: inline-flex;
+}
+
+.field {
+  &.label-left{
+    label {
+      margin-right: 16px;
+    }
+
+  }
+}
+
+.base-200 {
+  background-color: var(--color-base-200);
+}
+
 /* Reset DaisyUI's default inline tree styling on nested submenus */
 .menu li > ul.flyout-submenu {
   position: absolute;

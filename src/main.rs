@@ -1,3 +1,6 @@
+use axum::routing::get;
+use anima::pages;
+
 #[cfg(feature = "ssr")]
 #[tokio::main]
 async fn main() {
